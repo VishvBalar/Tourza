@@ -1,0 +1,94 @@
+@config "../tailwind.config.js";
+@import "tailwindcss";
+
+/* CSS Variables for Typography */
+:root {
+  --font-playfair: 'Playfair Display', serif;
+  --font-poppins: 'Poppins', sans-serif;
+}
+
+/* Font families - Global Typography System */
+.font-display {
+  font-family: var(--font-playfair);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.font-display-bold {
+  font-family: var(--font-playfair);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.font-display-medium {
+  font-family: var(--font-playfair);
+  font-weight: 700;
+}
+
+.font-body {
+  font-family: var(--font-poppins);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.font-body-medium {
+  font-family: var(--font-poppins);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.font-body-semibold {
+  font-family: var(--font-poppins);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.font-body-bold {
+  font-family: var(--font-poppins);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* Poppins font utilities for title/subtitle use */
+.font-title {
+  font-family: var(--font-poppins);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.font-subtitle {
+  font-family: var(--font-poppins);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* Logo wave wrapper */
+/* Logo white curved plate */
+.logo-plate {
+  background: #ffffff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  position: relative;
+}
+
+/* Soft curve extension */
+.logo-plate::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -32px;
+  width: 64px;
+  height: 100%;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+/* Hide scrollbar for horizontal scroll sections */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

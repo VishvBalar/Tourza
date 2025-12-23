@@ -9,7 +9,9 @@ export default function InquiryForm({
   title = "Send Inquiry",
   showTourField = false,
   showPrice = false,
-  price = null
+  price = null,
+  originalPrice = null,
+  discount = null
 }) {
   const [formData, setFormData] = useState({
     name: "",
@@ -156,11 +158,28 @@ export default function InquiryForm({
       {/* Price Header (if showPrice is true) */}
       {showPrice && price && (
         <div className="bg-gradient-to-r from-primary to-accent p-4 sm:p-6 text-center rounded-t-2xl sm:rounded-t-3xl flex-shrink-0">
+          {discount && (
+            <div className="mb-2">
+              <span className="inline-block bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg">
+                {discount}% OFF - Limited Time!
+              </span>
+            </div>
+          )}
           <p className="text-white/90 text-xs sm:text-sm mb-1 sm:mb-2">Starting from</p>
+          {originalPrice && (
+            <div className="text-white/70 text-sm sm:text-base line-through mb-1">
+              ₹{originalPrice}
+            </div>
+          )}
           <div className="flex items-baseline gap-1.5 sm:gap-2 justify-center">
             <span className="text-3xl sm:text-4xl font-bold text-white">₹{price}</span>
             <span className="text-white/80 text-base sm:text-lg">/person</span>
           </div>
+          {originalPrice && (
+            <p className="text-white/80 text-xs mt-2">
+              Save ₹{parseInt(originalPrice) - parseInt(price)} per person
+            </p>
+          )}
         </div>
       )}
 

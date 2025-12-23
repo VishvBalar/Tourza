@@ -7,6 +7,7 @@ const HomeModern = lazy(() => import("../pages/HomeModern"));
 const Destinations = lazy(() => import("../pages/Destinations"));
 const Enquiry = lazy(() => import("../pages/Enquiry"));
 const TourDetailModern = lazy(() => import("../pages/TourDetailModern"));
+const ActivityDetail = lazy(() => import("../pages/ActivityDetail"));
 const About = lazy(() => import("../pages/About"));
 const Contact = lazy(() => import("../pages/Contact"));
 const Gallery = lazy(() => import("../pages/Gallery"));
@@ -14,6 +15,8 @@ const Testimonials = lazy(() => import("../pages/Testimonials"));
 const FAQ = lazy(() => import("../pages/FAQ"));
 const PrivacyPolicy = lazy(() => import("../pages/PrivacyPolicy"));
 const Terms = lazy(() => import("../pages/Terms"));
+const Blog = lazy(() => import("../pages/Blog"));
+const BlogDetail = lazy(() => import("../pages/BlogDetail"));
 
 export default function AppRouter() {
   return (
@@ -21,11 +24,15 @@ export default function AppRouter() {
       <Routes>
         <Route path="/" element={<HomeModern />} />
         <Route path="/about" element={<About />} />
-        <Route path="/tours" element={<Destinations />} />
         <Route path="/destinations" element={<Destinations />} />
-        <Route path="/tour/:id" element={<TourDetailModern />} />
+        <Route path="/tours" element={<Destinations />} /> {/* Legacy redirect */}
+        <Route path="/destination/:id" element={<TourDetailModern />} />
+        <Route path="/tour/:id" element={<TourDetailModern />} /> {/* Legacy redirect */}
+        <Route path="/activity/:id" element={<ActivityDetail />} />
         <Route path="/inquiry" element={<Enquiry />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:id" element={<BlogDetail />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/testimonials" element={<Testimonials />} />
         <Route path="/faq" element={<FAQ />} />

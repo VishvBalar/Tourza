@@ -9,6 +9,186 @@ import hero2 from "../assets/hero-section2.jpg";
 import hero3 from "../assets/hero-section-3.jpg";
 import hero4 from "../assets/hero-section-4.jpg";
 
+// TourCard component - moved outside to prevent re-renders
+const TourCard = ({ tour }) => {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  // Generate random interval between 2.5 and 4.5 seconds for each card
+  const [randomInterval] = useState(() => Math.floor(Math.random() * 2000) + 2500);
+
+  // Get 5 images for the gallery
+  const galleryImages = {
+    1: [ // Maldives
+      "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800&q=80",
+      "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=800&q=80",
+      "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=80",
+      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80",
+      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80"
+    ],
+    2: [ // Swiss Alps
+      "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800&q=80",
+      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80",
+      "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?w=800&q=80",
+      "https://images.unsplash.com/photo-1531973576160-7125cd663d86?w=800&q=80",
+      "https://images.unsplash.com/photo-1531572753322-ad063cecc140?w=800&q=80"
+    ],
+    3: [ // Bali
+      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80",
+      "https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=800&q=80",
+      "https://images.unsplash.com/photo-1558862107-d49ef2a04d72?w=800&q=80",
+      "https://images.unsplash.com/photo-1559628376-f3fe5f782a2e?w=800&q=80",
+      "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=800&q=80"
+    ],
+    4: [ // Dubai
+      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80",
+      "https://images.unsplash.com/photo-1518684079-3c830dcef090?w=800&q=80",
+      "https://images.unsplash.com/photo-1512632578888-169bbbc64f33?w=800&q=80",
+      "https://images.unsplash.com/photo-1546412414-e1885259563a?w=800&q=80",
+      "https://images.unsplash.com/photo-1582672060674-bc2bd808a8b5?w=800&q=80"
+    ],
+    5: [ // Santorini
+      "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=800&q=80",
+      "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=800&q=80",
+      "https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?w=800&q=80",
+      "https://images.unsplash.com/photo-1613395877329-c3aa8c5d69e9?w=800&q=80",
+      "https://images.unsplash.com/photo-1605795091521-7e7b01c1e040?w=800&q=80"
+    ],
+    6: [ // Iceland
+      "https://images.unsplash.com/photo-1504829857797-ddff29c27927?w=800&q=80",
+      "https://images.unsplash.com/photo-1483347756197-71ef80e95f73?w=800&q=80",
+      "https://images.unsplash.com/photo-1531168556467-80082b110cc8?w=800&q=80",
+      "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&q=80",
+      "https://images.unsplash.com/photo-1476610182048-b716b8518aae?w=800&q=80"
+    ]
+  };
+
+  const images = galleryImages[tour.id] || [tour.image, tour.image, tour.image, tour.image, tour.image];
+
+  // Auto-advance images with random interval for each card
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % images.length);
+    }, randomInterval);
+    return () => clearInterval(timer);
+  }, [images.length, randomInterval]);
+
+  const nextImage = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setCurrentImageIndex((prev) => (prev + 1) % images.length);
+  };
+
+  const prevImage = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length);
+  };
+
+  return (
+    <div className="flex-shrink-0 w-[85vw] sm:w-80 bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all group md:my-2 hover:-translate-y-2 duration-300">
+      <Link to={`/destination/${tour.id}`}>
+        <div className="relative h-64 overflow-hidden">
+          {/* Image Carousel */}
+          <AnimatePresence initial={false}>
+            <motion.img
+              key={currentImageIndex}
+              src={images[currentImageIndex]}
+              alt={`${tour.name} ${currentImageIndex + 1}`}
+              className="w-full h-full object-cover absolute inset-0"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6, ease: "easeInOut" }}
+            />
+          </AnimatePresence>
+
+          {/* Navigation Buttons */}
+          <button
+            onClick={prevImage}
+            className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/80 hover:bg-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all z-10 shadow-lg"
+          >
+            <FaChevronLeft className="w-3 h-3 text-dark" />
+          </button>
+          <button
+            onClick={nextImage}
+            className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/80 hover:bg-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all z-10 shadow-lg"
+          >
+            <FaChevronRight className="w-3 h-3 text-dark" />
+          </button>
+
+          {/* Image Indicators */}
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
+            {images.map((_, idx) => (
+              <div
+                key={idx}
+                className={`h-1 rounded-full transition-all ${
+                  idx === currentImageIndex
+                    ? 'w-6 bg-white'
+                    : 'w-1.5 bg-white/50'
+                }`}
+              />
+            ))}
+          </div>
+
+          {/* Price Badge with Discount - Compact */}
+          <div className="absolute top-3 right-3 z-10 flex flex-col items-end gap-1">
+            {tour.discount && (
+              <span className="bg-red-500 text-white px-2 py-0.5 rounded text-[10px] font-bold shadow-md">
+                {tour.discount}% OFF
+              </span>
+            )}
+            <div className="bg-white/95 backdrop-blur-sm px-2 py-1 rounded-lg shadow-md">
+              {tour.originalPrice && (
+                <div className="text-[10px] text-gray-500 line-through text-right">₹{tour.originalPrice}</div>
+              )}
+              <div className="text-sm font-bold text-accent">₹{tour.price}</div>
+            </div>
+          </div>
+          {tour.popular && (
+            <div className="absolute top-4 left-4 bg-primary text-white px-3 py-1 rounded-full text-xs font-semibold z-10">
+              Popular
+            </div>
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        </div>
+        <div className="p-6">
+          <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
+            <FaMapMarkerAlt className="text-accent" />
+            <span>{tour.location}</span>
+            <span className="mx-2">•</span>
+            <span>{tour.duration}</span>
+          </div>
+          <h3 className="text-xl font-bold text-dark mb-2 group-hover:text-primary transition-colors">
+            {tour.name}
+          </h3>
+          <p className="text-gray-600 text-sm line-clamp-2 mb-4">
+            {tour.description}
+          </p>
+          <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+            <div className="flex items-center gap-1">
+              {[...Array(5)].map((_, i) => (
+                <FaStar
+                  key={i}
+                  className={`w-4 h-4 ${
+                    i < Math.floor(tour.rating)
+                      ? "text-accent fill-current"
+                      : "text-gray-300"
+                  }`}
+                />
+              ))}
+              <span className="text-sm text-gray-600 ml-2">
+                {tour.rating}
+              </span>
+            </div>
+            <span className="text-accent font-semibold flex items-center gap-1 group-hover:gap-2 transition-all">
+              View Details <FaArrowRight className="w-3 h-3" />
+            </span>
+          </div>
+        </div>
+      </Link>
+    </div>
+  );
+};
+
 export default function HomeModern() {
   const featuredTours = toursData.filter(tour => tour.popular).slice(0, 6);
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -27,7 +207,7 @@ export default function HomeModern() {
       title: "Adventure Awaits",
       highlight: "Beyond Horizons",
       subtitle: "Experience thrilling expeditions and create memories that last forever",
-      badge: "🏔️ Adventure Tours",
+      badge: "🏔️ Adventure Destinations",
     },
     {
       image: hero3,
@@ -91,7 +271,7 @@ export default function HomeModern() {
       category: "Mountain"
     },
     {
-      title: "Cultural Tours",
+      title: "Cultural Experiences",
       image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80",
       tours: 15,
       category: "Culture"
@@ -142,7 +322,8 @@ export default function HomeModern() {
             transition={{ duration: 1.2, ease: "easeInOut" }}
             className="absolute inset-0"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-dark/95 via-dark/85 to-dark/40 md:from-dark/95 md:via-dark/80 md:to-transparent z-10"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-dark/50 via-dark/25 to-dark/20 md:from-dark/50 md:via-dark/25 md:to-dark/20"></div>
+            <div className="absolute inset-0 bg-gradient-to-b from-dark/80 md:to-transparent z-10"></div>
             <img
               src={heroSlides[currentSlide].image}
               alt={heroSlides[currentSlide].title}
@@ -207,13 +388,13 @@ export default function HomeModern() {
                     transition={{ delay: 0.7 }}
                     className="flex flex-col sm:flex-row flex-wrap justify-center md:justify-start gap-3 sm:gap-4"
                   >
-                    <Link to="/tours">
+                    <Link to="/destinations">
                       <motion.button
                         whileHover={{ scale: 1.05, boxShadow: "0 20px 40px rgba(245, 158, 11, 0.4)" }}
                         whileTap={{ scale: 0.95 }}
                         className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-accent to-orange-500 text-white font-bold rounded-full text-base sm:text-lg shadow-2xl transition-all flex items-center justify-center gap-2 group"
                       >
-                        Explore Tours
+                        Explore Destinations
                         <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
                       </motion.button>
                     </Link>
@@ -271,6 +452,145 @@ export default function HomeModern() {
         </motion.div>
       </section>
 
+      {/* Trending Destinations - Rounded Cards */}
+      <section className="py-12 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="relative">
+            {/* Scrollable Container */}
+            <div className="flex gap-6 overflow-x-auto overflow-y-visible scrollbar-hide pb-4 pt-4 snap-x snap-mandatory justify-center md:justify-start">
+              {[
+                {
+                  name: "Dubai",
+                  image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80",
+                  icon: "🏙️"
+                },
+                {
+                  name: "Vietnam",
+                  image: "https://images.unsplash.com/photo-1528127269322-539801943592?w=800&q=80",
+                  icon: "🏯"
+                },
+                {
+                  name: "Bali",
+                  image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80",
+                  icon: "🏝️"
+                },
+                {
+                  name: "Spiti Valley",
+                  image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=800&q=80",
+                  icon: "⛰️"
+                },
+                {
+                  name: "Thailand",
+                  image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=800&q=80",
+                  icon: "🛕"
+                },
+                {
+                  name: "Jaisalmer",
+                  image: "https://images.unsplash.com/photo-1477587458883-47145ed94245?w=800&q=80",
+                  icon: "🐪"
+                },
+                {
+                  name: "Kashmir",
+                  image: "https://images.unsplash.com/photo-1605640840605-14ac1855827b?w=800&q=80",
+                  icon: "🏔️"
+                },
+                {
+                  name: "Kerala",
+                  image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=800&q=80",
+                  icon: "🌴"
+                },
+                {
+                  name: "Andaman",
+                  image: "https://images.unsplash.com/photo-1589197331516-7eb8f6e49df2?w=800&q=80",
+                  icon: "🏖️"
+                },
+                {
+                  name: "Maldives",
+                  image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800&q=80",
+                  icon: "🏝️"
+                }
+              ].map((destination, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1, duration: 0.5 }}
+                  className="flex-shrink-0 snap-center"
+                >
+                  <Link to={`/destinations?country=${encodeURIComponent(destination.name)}`} className="block group">
+                    <motion.div
+                      whileHover={{ y: -10, scale: 1.05 }}
+                      transition={{ type: "spring", stiffness: 300 }}
+                      className="relative w-24 h-24 md:w-28 md:h-28 mx-auto"
+                    >
+                      {/* Animated Gradient Border */}
+                      <motion.div
+                        animate={{
+                          rotate: 360,
+                        }}
+                        transition={{
+                          duration: 8,
+                          repeat: Infinity,
+                          ease: "linear"
+                        }}
+                        className="absolute inset-0 rounded-full bg-gradient-to-r from-accent via-primary to-orange-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm"
+                      ></motion.div>
+
+                      {/* Image Container */}
+                      <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-white shadow-lg group-hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.25)] transition-all duration-500">
+                        <img
+                          src={destination.image}
+                          alt={destination.name}
+                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        />
+                        {/* Overlay */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent group-hover:from-black/40 transition-all duration-300"></div>
+
+                        {/* Icon Badge */}
+                        <motion.div
+                          whileHover={{ scale: 1.2, rotate: 10 }}
+                          className="absolute top-1 right-1 w-7 h-7 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center text-sm shadow-lg"
+                        >
+                          {destination.icon}
+                        </motion.div>
+                      </div>
+
+                      {/* Decorative Rings */}
+                      <motion.div
+                        animate={{
+                          scale: [1, 1.1, 1],
+                          opacity: [0.5, 0.8, 0.5]
+                        }}
+                        transition={{
+                          duration: 2,
+                          repeat: Infinity,
+                          ease: "easeInOut"
+                        }}
+                        className="absolute inset-0 rounded-full border-2 border-accent/30 group-hover:border-accent/60 transition-colors"
+                      ></motion.div>
+                    </motion.div>
+
+                    {/* Destination Name */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.1 + 0.3 }}
+                      className="mt-2 text-center"
+                    >
+                      <h3 className="text-sm md:text-base font-semibold text-dark group-hover:text-accent transition-colors">
+                        {destination.name}
+                      </h3>
+                    </motion.div>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+
+          </div>
+        </div>
+      </section>
+
       {/* Experience Categories */}
       <section className="py-20 bg-gradient-to-b from-white to-gray-50">
         <div className="max-w-7xl mx-auto px-6">
@@ -308,8 +628,8 @@ export default function HomeModern() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
                 <div className="absolute bottom-0 left-0 right-0 p-6 text-white transform group-hover:translate-y-0 transition-transform">
                   <h3 className="text-2xl font-bold mb-2">{exp.title}</h3>
-                  <p className="text-white/80 mb-3">{exp.tours} Tours Available</p>
-                  <Link to="/tours" className="inline-flex items-center gap-2 text-accent font-semibold">
+                  <p className="text-white/80 mb-3">{exp.tours} Destinations Available</p>
+                  <Link to="/destinations" className="inline-flex items-center gap-2 text-accent font-semibold">
                     Explore <FaArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
@@ -319,7 +639,7 @@ export default function HomeModern() {
         </div>
       </section>
 
-      {/* Featured Tours */}
+      {/* Featured Destinations */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
@@ -333,7 +653,7 @@ export default function HomeModern() {
               Popular <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Destinations</span>
             </h2>
             <p className="text-xl font-subtitle text-gray-600">
-              Handpicked tours loved by thousands of travelers
+              Handpicked destinations loved by thousands of travelers
             </p>
           </motion.div>
 
@@ -357,72 +677,9 @@ export default function HomeModern() {
 
             <div className="overflow-x-auto scrollbar-hide pb-4 md:py-4 scroll-smooth" ref={scrollContainerRef}>
               <div className="flex gap-6 min-w-max md:min-w-full snap-x snap-mandatory md:px-2">
-              {featuredTours.map((tour, index) => (
-              <motion.div
-                key={tour.id}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -10 }}
-                className="flex-shrink-0 w-[85vw] sm:w-80 bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all group md:my-2"
-              >
-                <Link to={`/tour/${tour.id}`}>
-                  <div className="relative h-64 overflow-hidden">
-                    <motion.img
-                      src={tour.image}
-                      alt={tour.name}
-                      className="w-full h-full object-cover"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.6 }}
-                    />
-                    <div className="absolute top-4 right-4 bg-accent text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg">
-                      ₹{tour.price}
-                    </div>
-                    {tour.popular && (
-                      <div className="absolute top-4 left-4 bg-primary text-white px-3 py-1 rounded-full text-xs font-semibold">
-                        Popular
-                      </div>
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                  </div>
-                  <div className="p-6">
-                    <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
-                      <FaMapMarkerAlt className="text-accent" />
-                      <span>{tour.location}</span>
-                      <span className="mx-2">•</span>
-                      <span>{tour.duration}</span>
-                    </div>
-                    <h3 className="text-xl font-bold text-dark mb-2 group-hover:text-primary transition-colors">
-                      {tour.name}
-                    </h3>
-                    <p className="text-gray-600 text-sm line-clamp-2 mb-4">
-                      {tour.description}
-                    </p>
-                    <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-                      <div className="flex items-center gap-1">
-                        {[...Array(5)].map((_, i) => (
-                          <FaStar
-                            key={i}
-                            className={`w-4 h-4 ${
-                              i < Math.floor(tour.rating)
-                                ? "text-accent fill-current"
-                                : "text-gray-300"
-                            }`}
-                          />
-                        ))}
-                        <span className="text-sm text-gray-600 ml-2">
-                          {tour.rating}
-                        </span>
-                      </div>
-                      <span className="text-accent font-semibold flex items-center gap-1 group-hover:gap-2 transition-all">
-                        View Details <FaArrowRight className="w-3 h-3" />
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
+                {featuredTours.map((tour) => (
+                  <TourCard key={tour.id} tour={tour} />
+                ))}
               </div>
             </div>
             <div className="text-center mt-4 sm:hidden">
@@ -439,13 +696,13 @@ export default function HomeModern() {
           </div>
 
           <div className="text-center mt-12">
-            <Link to="/tours">
+            <Link to="/destinations">
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="px-8 py-4 bg-gradient-to-r from-primary to-accent text-white font-bold rounded-full text-lg shadow-xl inline-flex items-center gap-2"
               >
-                View All Tours <FaArrowRight />
+                View All Destinations <FaArrowRight />
               </motion.button>
             </Link>
           </div>

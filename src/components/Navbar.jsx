@@ -62,13 +62,16 @@ export default function Navbar() {
           {/* Desktop Menu */}
           <nav className="hidden md:flex items-center gap-8">
             <NavLink to="/destinations" className={navLinkClass}>
-              Destinations
+              Tour Packages
             </NavLink>
-            <NavLink to="/experiences" className={navLinkClass}>
-              Experiences
+            <NavLink to="/destinations?type=group-trip" className={navLinkClass}>
+              Group Trip
             </NavLink>
-            <NavLink to="/about" className={navLinkClass}>
-              About
+            <NavLink to="/blog" className={navLinkClass}>
+              Blog
+            </NavLink>
+            <NavLink to="/gallery" className={navLinkClass}>
+              Gallery
             </NavLink>
           </nav>
 
@@ -117,17 +120,22 @@ export default function Navbar() {
             <ul className="space-y-4 text-light/90 text-sm">
               <li>
                 <Link to="/destinations" onClick={() => setOpen(false)}>
-                  Destinations
+                  Tour Packages
                 </Link>
               </li>
               <li>
-                <Link to="/experiences" onClick={() => setOpen(false)}>
-                  Experiences
+                <Link to="/destinations?type=group-trip" onClick={() => setOpen(false)}>
+                  Group Trip
                 </Link>
               </li>
               <li>
-                <Link to="/about" onClick={() => setOpen(false)}>
-                  About
+                <Link to="/blog" onClick={() => setOpen(false)}>
+                  Blog
+                </Link>
+              </li>
+              <li>
+                <Link to="/gallery" onClick={() => setOpen(false)}>
+                  Gallery
                 </Link>
               </li>
               <li>

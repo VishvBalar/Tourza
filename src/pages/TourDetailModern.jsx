@@ -3,13 +3,16 @@ import { useParams, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaStar, FaMapMarkerAlt, FaClock, FaUsers, FaHeart, FaShare, FaCheck, FaTimes, FaChevronRight, FaChevronDown, FaChevronUp } from "react-icons/fa";
 import { toursData } from "../data/toursData";
+import { getActivitiesByTourId } from "../data/activitiesData";
 import { fadeIn, fadeInUp } from "../utils/scrollAnimations";
 import toast from "react-hot-toast";
 import InquiryForm from "../components/InquiryForm";
+import ActivityCard from "../components/ActivityCard";
 
 export default function TourDetailModern() {
   const { id } = useParams();
   const tour = toursData.find(t => t.id === parseInt(id)) || toursData[0];
+  const activities = getActivitiesByTourId(parseInt(id));
 
   const [activeTab, setActiveTab] = useState("overview");
   const [selectedImage, setSelectedImage] = useState(0);
@@ -566,11 +569,66 @@ export default function TourDetailModern() {
                 title="Send Inquiry"
                 showPrice={true}
                 price={tour.price}
+                originalPrice={tour.originalPrice}
+                discount={tour.discount}
               />
             </div>
           </div>
         </div>
       </section>
+
+      {/* Activities Section */}
+      {activities.length > 0 && (
+        <section className="py-8 sm:py-12 md:py-16 bg-gradient-to-br from-gray-50 to-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <div className="text-center mb-8 sm:mb-12">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-accent/10 rounded-full mb-4"
+              >
+                <svg className="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
+                </svg>
+                <span className="text-accent font-semibold text-sm">Enhance Your Experience</span>
+              </motion.div>
+              <motion.h2
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1 }}
+                className="text-3xl sm:text-4xl md:text-5xl font-bold text-dark mb-3"
+              >
+                Popular Activities
+              </motion.h2>
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2 }}
+                className="text-gray-600 text-base sm:text-lg max-w-2xl mx-auto"
+              >
+                Make your trip unforgettable with these hand-picked experiences
+              </motion.p>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
+              {activities.map((activity, index) => (
+                <motion.div
+                  key={activity.id}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                >
+                  <ActivityCard activity={activity} />
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Related Tours */}
       {relatedTours.length > 0 && (

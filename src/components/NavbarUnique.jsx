@@ -1,7 +1,7 @@
 import { Link, NavLink } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import logo from "../assets/logo.jpg";
+import logo from "../assets/Final-Teansperant-logo.png";
 
 export default function NavbarUnique() {
   const [open, setOpen] = useState(false);
@@ -32,7 +32,7 @@ export default function NavbarUnique() {
 
   const navLinkClass = ({ isActive }) =>
     `relative px-4 py-2 text-base font-medium transition-all duration-300 hover:text-accent
-     ${isActive ? "text-accent" : "text-light"}
+     ${isActive ? "text-accent" : "text-dark"}
      after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5
      after:bg-accent after:transform after:origin-left after:transition-transform after:duration-300
      ${isActive ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100"}`;
@@ -41,45 +41,41 @@ export default function NavbarUnique() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-dark shadow-xl py-2"
-          : "bg-dark/95 backdrop-blur-md py-4"
+          ? "bg-white shadow-xl py-2"
+          : "bg-white/95 backdrop-blur-md py-4"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
 
           {/* Logo */}
-          <Link to="/" onClick={scrollToTop} className="flex items-center gap-3 group min-w-[140px]">
-            <motion.img
-              src={logo}
-              alt="Tourza Logo"
-              className={`transition-all duration-300 ${
-                scrolled ? "h-12" : "h-14"
-              } w-auto object-contain rounded-lg mx-auto`}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            />
+          <Link to="/" onClick={scrollToTop} className="flex items-center gap-3 group">
+            <div className="rounded px-2 py-0  transition-all">
+              <motion.img
+                src={logo}
+                alt="Tourza Logo"
+                className={`transition-all duration-300 ${
+                  scrolled ? "h-11" : "h-12"
+                } w-auto object-contain brightness-110`}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              />
+            </div>
           </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1">
-            <NavLink to="/" onClick={scrollToTop} className={navLinkClass}>
-              Home
+            <NavLink to="/destinations" onClick={scrollToTop} className={navLinkClass} end>
+              Tour Packages
             </NavLink>
-            <NavLink to="/about" onClick={scrollToTop} className={navLinkClass}>
-              About
-            </NavLink>
-            <NavLink to="/tours" onClick={scrollToTop} className={navLinkClass}>
-              Tours
+            <Link to="/destinations?type=group-trip" onClick={scrollToTop} className="relative px-4 py-2 text-base font-medium transition-all duration-300 hover:text-accent text-dark">
+              Group Trip
+            </Link>
+            <NavLink to="/blog" onClick={scrollToTop} className={navLinkClass}>
+              Blog
             </NavLink>
             <NavLink to="/gallery" onClick={scrollToTop} className={navLinkClass}>
               Gallery
-            </NavLink>
-            <NavLink to="/testimonials" onClick={scrollToTop} className={navLinkClass}>
-              Reviews
-            </NavLink>
-            <NavLink to="/faq" onClick={scrollToTop} className={navLinkClass}>
-              FAQ
             </NavLink>
           </nav>
 
@@ -99,12 +95,12 @@ export default function NavbarUnique() {
 
             {/* Mobile Menu Toggle */}
             <button
-              className="lg:hidden flex items-center justify-center w-10 h-10 rounded-lg hover:bg-dark transition-all"
+              className="lg:hidden flex items-center justify-center w-10 h-10 rounded-lg hover:bg-gray-100 transition-all"
               onClick={() => setOpen(!open)}
               aria-label="Toggle menu"
             >
               <svg
-                className={`w-6 h-6 text-light transition-transform duration-300 ${open ? 'rotate-90' : ''}`}
+                className={`w-6 h-6 text-dark transition-transform duration-300 ${open ? 'rotate-90' : ''}`}
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -129,25 +125,25 @@ export default function NavbarUnique() {
           <div className="bg-gray-50 rounded-2xl p-4 shadow-inner">
             <nav className="space-y-1">
               <Link
-                to="/"
+                to="/destinations"
                 onClick={handleLinkClick}
                 className="flex items-center px-4 py-3 text-dark hover:bg-white hover:text-accent rounded-lg transition-all font-medium"
               >
-                Home
+                Tour Packages
               </Link>
               <Link
-                to="/about"
+                to="/destinations?type=group-trip"
                 onClick={handleLinkClick}
                 className="flex items-center px-4 py-3 text-dark hover:bg-white hover:text-accent rounded-lg transition-all font-medium"
               >
-                About
+                Group Trip
               </Link>
               <Link
-                to="/tours"
+                to="/blog"
                 onClick={handleLinkClick}
                 className="flex items-center px-4 py-3 text-dark hover:bg-white hover:text-accent rounded-lg transition-all font-medium"
               >
-                Tours
+                Blog
               </Link>
               <Link
                 to="/gallery"
@@ -155,20 +151,6 @@ export default function NavbarUnique() {
                 className="flex items-center px-4 py-3 text-dark hover:bg-white hover:text-accent rounded-lg transition-all font-medium"
               >
                 Gallery
-              </Link>
-              <Link
-                to="/testimonials"
-                onClick={handleLinkClick}
-                className="flex items-center px-4 py-3 text-dark hover:bg-white hover:text-accent rounded-lg transition-all font-medium"
-              >
-                Reviews
-              </Link>
-              <Link
-                to="/faq"
-                onClick={handleLinkClick}
-                className="flex items-center px-4 py-3 text-dark hover:bg-white hover:text-accent rounded-lg transition-all font-medium"
-              >
-                FAQ
               </Link>
 
               <div className="pt-3 mt-3 border-t border-gray-200">

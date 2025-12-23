@@ -1,11 +1,9 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
-import { FaStar, FaMapMarkerAlt, FaCalendarAlt, FaArrowRight, FaFilter } from "react-icons/fa";
+import { FaStar, FaMapMarkerAlt, FaCalendarAlt, FaArrowRight } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { fadeIn, staggerContainer } from "../utils/scrollAnimations";
 
 const Testimonials = () => {
-  const [selectedFilter, setSelectedFilter] = useState("all");
 
   const testimonials = [
     {
@@ -88,12 +86,6 @@ const Testimonials = () => {
     },
   ];
 
-  const categories = ["all", "Beach & Island", "Beach & Romance", "Mountain & Adventure", "Culture & Heritage", "City & Culture", "Adventure & Nature"];
-
-  const filteredTestimonials = selectedFilter === "all"
-    ? testimonials
-    : testimonials.filter(t => t.category === selectedFilter);
-
   const stats = [
     { value: "4.9/5.0", label: "Average Rating", icon: "⭐" },
     { value: "1,250+", label: "Reviews", icon: "💬" },
@@ -161,43 +153,10 @@ const Testimonials = () => {
         </div>
       </section>
 
-      {/* Filter Section */}
-      <section className="py-8 bg-white border-b border-gray-200 sticky top-20 z-40 backdrop-blur-sm bg-white/95">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex items-center gap-4 overflow-x-auto scrollbar-hide">
-            <div className="flex items-center gap-2 text-gray-600 flex-shrink-0">
-              <FaFilter className="w-4 h-4" />
-              <span className="font-semibold">Filter:</span>
-            </div>
-            {categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => setSelectedFilter(category)}
-                className={`px-5 py-2.5 rounded-full font-medium transition-all whitespace-nowrap ${
-                  selectedFilter === category
-                    ? "bg-gradient-to-r from-accent to-orange-500 text-white shadow-lg scale-105"
-                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                }`}
-              >
-                {category === "all" ? "All Stories" : category}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Testimonials Grid */}
       <section className="py-16 bg-gradient-to-b from-white to-gray-50">
         <div className="max-w-7xl mx-auto px-6">
-          {/* Results Count */}
-          <div className="mb-8 text-center">
-            <p className="text-gray-600">
-              Showing <span className="font-bold text-dark">{filteredTestimonials.length}</span> {filteredTestimonials.length === 1 ? 'story' : 'stories'}
-              {selectedFilter !== "all" && <span> in <span className="text-accent font-semibold">{selectedFilter}</span></span>}
-            </p>
-          </div>
-
-          {filteredTestimonials.length > 0 ? (
+          {testimonials.length > 0 ? (
             <motion.div
               variants={staggerContainer}
               initial="hidden"
@@ -205,7 +164,7 @@ const Testimonials = () => {
               viewport={{ once: true }}
               className="grid md:grid-cols-2 gap-8"
             >
-              {filteredTestimonials.map((testimonial) => (
+              {testimonials.map((testimonial) => (
               <motion.div
                 key={testimonial.id}
                 variants={fadeIn}
@@ -331,13 +290,13 @@ const Testimonials = () => {
               Join thousands of satisfied travelers and embark on your dream adventure today. Your story starts here.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/tours">
+              <Link to="/destinations">
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="inline-flex items-center gap-3 px-8 py-4 bg-white text-dark font-bold rounded-full shadow-2xl hover:shadow-3xl transition-all"
                 >
-                  Explore Tours
+                  Explore Destinations
                   <FaArrowRight className="w-5 h-5" />
                 </motion.button>
               </Link>

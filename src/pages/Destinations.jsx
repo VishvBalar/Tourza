@@ -1,100 +1,50 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { motion } from "framer-motion";
+import { FaStar, FaMapMarkerAlt, FaArrowRight } from "react-icons/fa";
+import { toursData } from "../data/toursData";
 
-const destinations = [
-  {
-    id: 1,
-    name: "Maldives",
-    tagline: "Tropical Paradise",
-    description: "Crystal clear waters and pristine beaches await you",
-    image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800&q=80",
-    tours: 12,
-    category: "Beach",
-    popular: true
-  },
-  {
-    id: 2,
-    name: "Swiss Alps",
-    tagline: "Mountain Wonder",
-    description: "Breathtaking peaks and alpine adventures",
-    image: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800&q=80",
-    tours: 8,
-    category: "Mountain",
-    popular: true
-  },
-  {
-    id: 3,
-    name: "Bali",
-    tagline: "Island of Gods",
-    description: "Ancient temples and lush tropical landscapes",
-    image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80",
-    tours: 15,
-    category: "Culture",
-    popular: true
-  },
-  {
-    id: 4,
-    name: "Dubai",
-    tagline: "City of Gold",
-    description: "Luxury shopping and modern architecture",
-    image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80",
-    tours: 10,
-    category: "City",
-    popular: false
-  },
-  {
-    id: 5,
-    name: "Santorini",
-    tagline: "Greek Paradise",
-    description: "Stunning sunsets and white-washed buildings",
-    image: "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=800&q=80",
-    tours: 7,
-    category: "Beach",
-    popular: true
-  },
-  {
-    id: 6,
-    name: "Iceland",
-    tagline: "Land of Fire & Ice",
-    description: "Northern lights and geothermal wonders",
-    image: "https://images.unsplash.com/photo-1504829857797-ddff29c27927?w=800&q=80",
-    tours: 6,
-    category: "Adventure",
-    popular: false
-  },
-  {
-    id: 7,
-    name: "Tokyo",
-    tagline: "Urban Adventure",
-    description: "Ancient traditions meet futuristic innovation",
-    image: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800&q=80",
-    tours: 11,
-    category: "City",
-    popular: false
-  },
-  {
-    id: 8,
-    name: "Patagonia",
-    tagline: "Wild Frontier",
-    description: "Untamed wilderness and dramatic landscapes",
-    image: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=800&q=80",
-    tours: 5,
-    category: "Adventure",
-    popular: false
-  }
-];
+// Use toursData as destinations
+const destinations = toursData.map(tour => ({
+  ...tour,
+  type: tour.category?.includes("Group") ? "Group Trip" : "Tour Package"
+}));
 
-const categories = ["All", "Beach", "Mountain", "City", "Culture", "Adventure"];
 
 export default function Destinations() {
-  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [searchParams] = useSearchParams();
+  const [selectedCountry, setSelectedCountry] = useState("All Countries");
+  const [selectedType, setSelectedType] = useState("All Types");
   const [searchQuery, setSearchQuery] = useState("");
 
+  // Handle URL parameters for filtering
+  useEffect(() => {
+    const countryParam = searchParams.get('country');
+    const typeParam = searchParams.get('type');
+
+    if (countryParam) {
+      // Check if the country exists in our destinations
+      const countryExists = destinations.some(d => d.country === countryParam || d.location.includes(countryParam));
+      if (countryExists) {
+        setSelectedCountry(countryParam);
+      }
+    }
+
+    if (typeParam === 'group-trip') {
+      setSelectedType('Group Trip');
+    }
+  }, [searchParams]);
+
   const filteredDestinations = destinations.filter(dest => {
-    const matchesCategory = selectedCategory === "All" || dest.category === selectedCategory;
+    const matchesCountry = selectedCountry === "All Countries" ||
+                          dest.country === selectedCountry ||
+                          dest.location.includes(selectedCountry) ||
+                          dest.name.includes(selectedCountry);
+    const matchesType = selectedType === "All Types" || dest.type === selectedType;
     const matchesSearch = dest.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         dest.tagline.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
+                         dest.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                         dest.description.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCountry && matchesType && matchesSearch;
   });
 
   return (
@@ -111,7 +61,7 @@ export default function Destinations() {
         </div>
 
         {/* Search Bar */}
-        <div className="max-w-2xl mx-auto mb-8">
+        <div className="max-w-2xl mx-auto mb-12">
           <div className="relative">
             <input
               type="text"
@@ -134,23 +84,6 @@ export default function Destinations() {
               />
             </svg>
           </div>
-        </div>
-
-        {/* Category Filters */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
-          {categories.map((category) => (
-            <button
-              key={category}
-              onClick={() => setSelectedCategory(category)}
-              className={`px-6 py-2.5 rounded-full font-medium transition-all duration-300 ${
-                selectedCategory === category
-                  ? "bg-gradient-to-r from-primary to-accent text-white shadow-lg scale-105"
-                  : "bg-white text-gray-700 hover:bg-gray-100 border-2 border-gray-200"
-              }`}
-            >
-              {category}
-            </button>
-          ))}
         </div>
       </div>
 
@@ -175,64 +108,71 @@ export default function Destinations() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {filteredDestinations.map((destination) => (
-              <Link
+            {filteredDestinations.map((destination, index) => (
+              <motion.div
                 key={destination.id}
-                to={`/tour/${destination.id}`}
-                className="group relative bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2"
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                whileHover={{ y: -10 }}
+                className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all group"
               >
-                {/* Popular Badge */}
-                {destination.popular && (
-                  <div className="absolute top-4 right-4 z-10 bg-accent text-white px-3 py-1 rounded-full text-xs font-semibold shadow-lg">
-                    Popular
-                  </div>
-                )}
-
-                {/* Image Container */}
-                <div className="relative h-64 overflow-hidden">
-                  <img
-                    src={destination.image}
-                    alt={destination.name}
-                    className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
-                  />
-                  {/* Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
-
-                  {/* Category Badge */}
-                  <div className="absolute bottom-4 left-4 bg-white/20 backdrop-blur-sm text-white px-3 py-1 rounded-full text-xs font-medium border border-white/30">
-                    {destination.category}
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="p-6">
-                  <h3 className="text-2xl font-bold text-dark mb-1 group-hover:text-primary transition-colors">
-                    {destination.name}
-                  </h3>
-                  <p className="text-accent font-semibold text-sm mb-3">
-                    {destination.tagline}
-                  </p>
-                  <p className="text-gray-600 text-sm mb-4 line-clamp-2">
-                    {destination.description}
-                  </p>
-
-                  {/* Footer */}
-                  <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-                    <div className="flex items-center gap-2 text-gray-600">
-                      <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                      </svg>
-                      <span className="text-sm font-medium">{destination.tours} Tours</span>
+                <Link to={`/destination/${destination.id}`}>
+                  <div className="relative h-64 overflow-hidden">
+                    <motion.img
+                      src={destination.image}
+                      alt={destination.name}
+                      className="w-full h-full object-cover"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.6 }}
+                    />
+                    <div className="absolute top-4 right-4 bg-accent text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg">
+                      ₹{destination.price}
                     </div>
-                    <div className="flex items-center gap-2 text-accent font-semibold group-hover:gap-3 transition-all">
-                      <span className="text-sm">Explore</span>
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                      </svg>
+                    {destination.popular && (
+                      <div className="absolute top-4 left-4 bg-primary text-white px-3 py-1 rounded-full text-xs font-semibold">
+                        Popular
+                      </div>
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                  </div>
+                  <div className="p-6">
+                    <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
+                      <FaMapMarkerAlt className="text-accent" />
+                      <span>{destination.location}</span>
+                      <span className="mx-2">•</span>
+                      <span>{destination.duration}</span>
+                    </div>
+                    <h3 className="text-xl font-bold text-dark mb-2 group-hover:text-primary transition-colors">
+                      {destination.name}
+                    </h3>
+                    <p className="text-gray-600 text-sm line-clamp-2 mb-4">
+                      {destination.description}
+                    </p>
+                    <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+                      <div className="flex items-center gap-1">
+                        {[...Array(5)].map((_, i) => (
+                          <FaStar
+                            key={i}
+                            className={`w-4 h-4 ${
+                              i < Math.floor(destination.rating)
+                                ? "text-accent fill-current"
+                                : "text-gray-300"
+                            }`}
+                          />
+                        ))}
+                        <span className="text-sm text-gray-600 ml-2">
+                          {destination.rating}
+                        </span>
+                      </div>
+                      <span className="text-accent font-semibold flex items-center gap-1 group-hover:gap-2 transition-all">
+                        View Details <FaArrowRight className="w-3 h-3" />
+                      </span>
                     </div>
                   </div>
-                </div>
-              </Link>
+                </Link>
+              </motion.div>
             ))}
           </div>
         )}

@@ -185,13 +185,13 @@ const About = () => {
               </div>
 
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link to="/tours">
+                <Link to="/destinations">
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     className="px-6 py-3 bg-gradient-to-r from-primary to-accent text-white font-bold rounded-full shadow-lg hover:shadow-xl transition-all"
                   >
-                    Explore Tours
+                    Explore Destinations
                   </motion.button>
                 </Link>
                 <Link to="/contact">
